@@ -1,0 +1,23 @@
+name: review
+    
+on:
+  pull_request
+    branches: [main]
+    types: [opened, synchronize]
+    paths: ["./**"]
+
+env:
+  WORKING_DIR: "./"
+
+jobs:
+  cat:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Cat
+        run: cat pr.txt
