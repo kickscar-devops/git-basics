@@ -7,9 +7,6 @@ on:
     paths:
       - "**"
 
-env:
-  WORKING_DIR: "./"
-
 jobs:
   cat:
     runs-on: ubuntu-latest
